@@ -1,0 +1,2686 @@
+<!doctype html>
+<html lang="es">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vernácula Verge - Tienda Online</title>
+  <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,300;0,400;0,600;0,700;1,400&amp;family=Raleway:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Josefin Sans', sans-serif;
+            background: #fafafa;
+            color: #5D6A49;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            padding: 16px 20px;
+            box-shadow: 0 2px 16px rgba(5, 45, 41, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #5D6A49;
+            letter-spacing: 1px;
+            text-decoration: none;
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .nav-icon {
+            font-size: 20px;
+            color: #5D6A49;
+            cursor: pointer;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        .nav-icon:hover {
+            transform: scale(1.1);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #5D6A49;
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(135deg, #5D6A49 0%, #4a5438 100%);
+            color: white;
+            margin-bottom: 40px;
+            border-radius: 16px;
+        }
+
+        .hero h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            letter-spacing: 2px;
+        }
+
+        .hero p {
+            font-size: 16px;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Product Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(5, 45, 41, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 48px rgba(5, 45, 41, 0.12);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(45deg, #f8f9fa, #e9ecef);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .product-image-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #f8f9fa, #e9ecef);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #5D6A49;
+            font-size: 14px;
+            font-weight: 600;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: #5D6A49;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        
+        .color-dots {
+            position: absolute;
+            bottom: 12px;
+            left: 12px;
+            display: flex;
+            gap: 6px;
+        }
+        
+        .color-dot {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            border: 2px solid white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-name {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .product-description {
+            font-size: 14px;
+            color: #6c757d;
+            margin-bottom: 12px;
+            font-family: 'Raleway', sans-serif;
+        }
+
+        .product-price {
+            font-size: 20px;
+            font-weight: 700;
+            color: #5D6A49;
+            margin-bottom: 16px;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn {
+            background: #5D6A49;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-family: 'Josefin Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            flex: 1;
+        }
+
+        .btn:hover {
+            background: #4a5438;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #5D6A49;
+            border: 2px solid #5D6A49;
+        }
+
+        .btn-secondary:hover {
+            background: #5D6A49;
+            color: white;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 16px;
+            max-width: 600px;
+            margin: 40px auto;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .modal-header {
+            padding: 24px;
+            border-bottom: 1px solid #e9ecef;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #5D6A49;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #6c757d;
+        }
+
+        .modal-body {
+            padding: 24px;
+        }
+
+        /* Checkout Styles */
+        .checkout-section {
+            margin-bottom: 32px;
+            padding: 24px;
+            background: #f8f9fa;
+            border-radius: 12px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #5D6A49;
+        }
+
+        .pickup-location, .shipping-option {
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            background: white;
+        }
+
+        .pickup-location:hover, .shipping-option:hover {
+            border-color: #5D6A49;
+            transform: translateY(-2px);
+        }
+
+        .pickup-location.selected, .shipping-option.selected {
+            border-color: #5D6A49;
+            background: rgba(93, 106, 73, 0.02);
+        }
+
+        .pickup-location.selected::after, .shipping-option.selected::after {
+            content: "✓";
+            position: absolute;
+            right: 16px;
+            top: 16px;
+            color: #5D6A49;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .location-name, .shipping-type {
+            font-weight: 700;
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
+
+        .location-address, .shipping-time {
+            font-size: 14px;
+            color: #6c757d;
+            margin-bottom: 8px;
+            font-family: 'Raleway', sans-serif;
+        }
+
+        .location-hours, .shipping-price {
+            font-size: 14px;
+            color: #5D6A49;
+            font-weight: 700;
+        }
+
+        /* Reviews Section */
+        .reviews-section {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 40px;
+            box-shadow: 0 8px 32px rgba(5, 45, 41, 0.08);
+        }
+
+        .review-tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #e9ecef;
+        }
+
+        .review-tab {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            background: #f8f9fa;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .review-tab.active {
+            background: #5D6A49;
+            color: white;
+        }
+
+        .review-item {
+            border-bottom: 1px solid #e9ecef;
+            padding: 16px 0;
+        }
+
+        .review-item:last-child {
+            border-bottom: none;
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .reviewer-name {
+            font-weight: 700;
+            font-size: 14px;
+            font-family: 'Raleway', sans-serif;
+        }
+
+        .review-rating {
+            color: #ffc107;
+            font-size: 14px;
+        }
+
+        .review-text {
+            font-size: 14px;
+            color: #6c757d;
+            line-height: 1.5;
+            font-family: 'Raleway', sans-serif;
+        }
+
+        /* Stock Notification */
+        .stock-notification {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 40px;
+            box-shadow: 0 8px 32px rgba(5, 45, 41, 0.08);
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 700;
+            font-size: 14px;
+            margin-bottom: 8px;
+            color: #5D6A49;
+            font-family: 'Raleway', sans-serif;
+        }
+
+        .form-input, .form-select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-family: 'Raleway', sans-serif;
+            font-size: 14px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-input:focus, .form-select:focus {
+            outline: none;
+            border-color: #5D6A49;
+        }
+
+        /* Cart Sidebar */
+        .cart-sidebar {
+            position: fixed;
+            right: -400px;
+            top: 0;
+            width: 400px;
+            height: 100vh;
+            background: white;
+            box-shadow: -4px 0 16px rgba(0, 0, 0, 0.1);
+            transition: right 0.3s ease;
+            z-index: 1001;
+            overflow-y: auto;
+        }
+
+        .cart-sidebar.open {
+            right: 0;
+        }
+
+        .cart-header {
+            padding: 24px;
+            border-bottom: 1px solid #e9ecef;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-item {
+            padding: 20px 24px;
+            border-bottom: 1px solid #e9ecef;
+            display: flex;
+            gap: 16px;
+        }
+
+        .cart-item-image {
+            width: 60px;
+            height: 60px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-weight: 700;
+            font-size: 14px;
+            margin-bottom: 4px;
+            font-family: 'Raleway', sans-serif;
+        }
+
+        .cart-item-price {
+            font-size: 14px;
+            color: #052d29;
+            font-weight: 700;
+            font-family: 'Raleway', sans-serif;
+        }
+
+        .cart-total {
+            padding: 24px;
+            border-top: 2px solid #052d29;
+        }
+
+        .total-line {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .total-final {
+            font-size: 18px;
+            font-weight: 700;
+            color: #052d29;
+        }
+
+        /* Success Messages */
+        .success-message {
+            background: rgba(40, 167, 69, 0.1);
+            color: #28a745;
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 14px;
+            margin-top: 16px;
+            display: none;
+        }
+
+        /* Notification Toast */
+        .notification-toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #5D6A49;
+            color: white;
+            padding: 16px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            z-index: 1002;
+            max-width: 300px;
+            box-shadow: 0 4px 16px rgba(93, 106, 73, 0.3);
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+        }
+
+        .notification-toast.show {
+            transform: translateX(0);
+        }
+
+        /* Product Modal Styles */
+        .size-btn {
+            background: white;
+            border: 2px solid #e9ecef;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-family: 'Josefin Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .size-btn:hover {
+            border-color: #5D6A49;
+        }
+
+        .size-btn.selected {
+            background: #5D6A49;
+            color: white;
+            border-color: #5D6A49;
+        }
+
+        .color-option.selected {
+            border: 3px solid #5D6A49 !important;
+        }
+
+        .color-option.selected::after {
+            content: "✓";
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #5D6A49;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .product-tabs {
+            display: flex;
+            margin-bottom: 24px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #e9ecef;
+        }
+
+        .product-tab {
+            flex: 1;
+            padding: 12px 16px;
+            text-align: center;
+            background: #f8f9fa;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .product-tab.active {
+            background: #5D6A49;
+            color: white;
+        }
+
+        .product-tab-content {
+            background: #f8f9fa;
+            padding: 24px;
+            border-radius: 12px;
+        }
+        
+        /* Filter Chips */
+        .filter-chip {
+            background: white;
+            border: 2px solid #e9ecef;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-family: 'Josefin Sans', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #5D6A49;
+        }
+        
+        .filter-chip:hover {
+            border-color: #5D6A49;
+            background: rgba(93, 106, 73, 0.05);
+        }
+        
+        .filter-chip.active {
+            background: #5D6A49;
+            color: white;
+            border-color: #5D6A49;
+        }
+        
+        /* Color Filter Buttons */
+        .color-filter-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 3px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .color-filter-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        
+        .color-filter-btn.active {
+            border-color: #5D6A49;
+            box-shadow: 0 0 0 2px white, 0 0 0 4px #5D6A49;
+        }
+        
+        .color-filter-btn.active::after {
+            content: "✓";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-weight: bold;
+            font-size: 16px;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 16px;
+            }
+
+            .hero {
+                padding: 40px 20px;
+            }
+
+            .hero h1 {
+                font-size: 24px;
+            }
+            
+            /* Mobile: Show filter button and hide sidebar by default */
+            #mobileFilterButton {
+                display: block !important;
+            }
+            
+            #filterSidebar {
+                position: fixed !important;
+                top: 0 !important;
+                left: 0 !important;
+                width: 100% !important;
+                height: 100vh !important;
+                z-index: 1000 !important;
+                overflow-y: auto !important;
+                transform: translateX(-100%) !important;
+                transition: transform 0.3s ease !important;
+                border-radius: 0 !important;
+                max-width: 400px !important;
+            }
+            
+            #filterSidebar.open {
+                transform: translateX(0) !important;
+            }
+            
+            #closeMobileFilters {
+                display: block !important;
+            }
+            
+            /* Mobile: Stack filters on top */
+            .container > div[style*="grid-template-columns: 280px 1fr"] {
+                grid-template-columns: 1fr !important;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cart-sidebar {
+                width: 100%;
+                right: -100%;
+            }
+
+            .modal-content {
+                margin: 10px;
+                max-height: calc(100vh - 20px);
+                border-radius: 12px;
+            }
+
+            .modal-header {
+                padding: 16px 20px;
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+
+            .modal-title {
+                font-size: 20px;
+            }
+
+            .modal-body {
+                padding: 16px 20px;
+            }
+
+            /* Checkout Modal Responsive */
+            .checkout-section {
+                margin-bottom: 24px;
+                padding: 16px;
+                border-radius: 8px;
+            }
+
+            .section-title {
+                font-size: 16px;
+                margin-bottom: 16px;
+            }
+
+            .shipping-option, .pickup-location {
+                padding: 12px;
+                margin-bottom: 8px;
+                border-radius: 8px;
+            }
+
+            .shipping-type, .location-name {
+                font-size: 14px;
+                margin-bottom: 4px;
+            }
+
+            .shipping-time, .shipping-price, .location-address, .location-hours {
+                font-size: 12px;
+            }
+
+            .shipping-option.selected::after, .pickup-location.selected::after {
+                right: 12px;
+                top: 12px;
+                font-size: 16px;
+            }
+
+            /* Map Modal Responsive */
+            #mapContainer {
+                height: 250px !important;
+                margin-bottom: 16px;
+            }
+
+            #mapContainer svg text {
+                font-size: 10px !important;
+            }
+
+            #mapContainer .store-marker text:last-child {
+                font-size: 8px !important;
+            }
+
+            #selectedStoreInfo {
+                padding: 16px;
+                border-radius: 8px;
+            }
+
+            /* Product Modal Responsive */
+            .product-modal .modal-body > div:first-child {
+                grid-template-columns: 1fr !important;
+                gap: 20px !important;
+            }
+
+            .product-modal .product-image {
+                height: 250px !important;
+                font-size: 80px !important;
+            }
+
+            .size-btn {
+                padding: 6px 12px !important;
+                font-size: 12px !important;
+                min-width: 40px;
+            }
+
+            .product-tabs {
+                flex-direction: column;
+            }
+
+            .product-tab {
+                padding: 10px !important;
+                font-size: 12px !important;
+            }
+
+            .product-tab-content {
+                padding: 16px;
+            }
+
+            /* Form Elements Responsive */
+            .form-input, .form-select {
+                padding: 10px;
+                font-size: 14px;
+            }
+
+            .btn {
+                padding: 10px 16px;
+                font-size: 12px;
+                letter-spacing: 0.3px;
+            }
+
+            /* Cart Responsive */
+            .cart-header {
+                padding: 16px 20px;
+            }
+
+            .cart-item {
+                padding: 16px 20px;
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+
+            .cart-item-image {
+                width: 50px;
+                height: 50px;
+                font-size: 18px;
+            }
+
+            .cart-total {
+                padding: 16px 20px;
+            }
+
+            .total-line {
+                font-size: 14px;
+            }
+
+            .total-final {
+                font-size: 16px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .modal-content {
+                margin: 5px;
+                max-height: calc(100vh - 10px);
+                border-radius: 8px;
+            }
+
+            .modal-header {
+                padding: 12px 16px;
+            }
+
+            .modal-title {
+                font-size: 18px;
+            }
+
+            .modal-body {
+                padding: 12px 16px;
+            }
+
+            .checkout-section {
+                padding: 12px;
+                margin-bottom: 16px;
+            }
+
+            .section-title {
+                font-size: 14px;
+                margin-bottom: 12px;
+            }
+
+            .shipping-option, .pickup-location {
+                padding: 10px;
+                margin-bottom: 6px;
+            }
+
+            .shipping-type, .location-name {
+                font-size: 13px;
+            }
+
+            .shipping-time, .shipping-price, .location-address, .location-hours {
+                font-size: 11px;
+            }
+
+            .btn {
+                padding: 8px 12px;
+                font-size: 11px;
+                border-radius: 6px;
+            }
+
+            .form-input, .form-select {
+                padding: 8px;
+                font-size: 13px;
+                border-radius: 6px;
+            }
+
+            .form-label {
+                font-size: 12px;
+                margin-bottom: 6px;
+            }
+
+            #mapContainer {
+                height: 200px !important;
+            }
+
+            #selectedStoreInfo {
+                padding: 12px;
+            }
+
+            .size-btn {
+                padding: 4px 8px !important;
+                font-size: 11px !important;
+                min-width: 32px;
+            }
+
+            .product-tab-content {
+                padding: 12px;
+            }
+
+            .review-item {
+                padding: 12px 0;
+            }
+
+            .reviewer-name, .review-rating {
+                font-size: 12px;
+            }
+
+            .review-text {
+                font-size: 12px;
+            }
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="/_sdk/element_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body><!-- Header -->
+  <header class="header">
+   <div class="header-content"><a href="#" class="logo" onclick="showLanding()">VERNÁCULA VERGE</a>
+    <nav style="display: flex; gap: 32px; align-items: center;"><a href="#" onclick="enterShop(); return false;" style="color: #5D6A49; text-decoration: none; font-weight: 600; font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px; transition: opacity 0.3s ease;">Productos</a>
+     <div class="nav-icons">
+      <div class="nav-icon" onclick="toggleCart()">
+       🛒 <span class="cart-count" id="cartCount">0</span>
+      </div>
+      <div class="nav-icon" onclick="openStockModal()">
+       🔔
+      </div>
+      <div class="nav-icon">
+       👤
+      </div>
+     </div>
+    </nav>
+   </div>
+  </header><!-- Landing Page -->
+  <div id="landingPage" style="min-height: 100%; display: flex; flex-direction: column;"><!-- Hero Section -->
+   <section style="flex: 1; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #5D6A49 0%, #4a5438 100%); color: white; padding: 80px 20px; text-align: center;">
+    <div style="max-width: 800px;">
+     <h1 style="font-size: 56px; font-weight: 700; margin-bottom: 24px; letter-spacing: 3px; line-height: 1.2;">VERNÁCULA VERGE</h1>
+     <p style="font-size: 24px; margin-bottom: 16px; font-weight: 300; font-style: italic;">Genderless Fashion</p>
+     <p style="font-size: 18px; margin-bottom: 48px; opacity: 0.9; max-width: 600px; margin-left: auto; margin-right: auto;">Descubre nuestra colección premium que trasciende géneros y redefine la elegancia contemporánea</p><button onclick="enterShop()" style="background: white; color: #5D6A49; border: none; padding: 18px 48px; border-radius: 8px; font-family: 'Josefin Sans', sans-serif; font-size: 16px; font-weight: 700; cursor: pointer; transition: all 0.3s ease; text-transform: uppercase; letter-spacing: 1px; box-shadow: 0 8px 24px rgba(0,0,0,0.2);"> Explorar Colección </button>
+    </div>
+   </section><!-- Features Section -->
+   <section style="padding: 80px 20px; background: white;">
+    <div style="max-width: 1200px; margin: 0 auto;">
+     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 48px; text-align: center;">
+      <div>
+       <div style="font-size: 48px; margin-bottom: 16px;">
+        🌱
+       </div>
+       <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 12px; color: #5D6A49;">Sostenible</h3>
+       <p style="color: #6c757d; line-height: 1.6;">Producción ética con materiales orgánicos certificados</p>
+      </div>
+      <div>
+       <div style="font-size: 48px; margin-bottom: 16px;">
+        ✂️
+       </div>
+       <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 12px; color: #5D6A49;">Diseño Atemporal</h3>
+       <p style="color: #6c757d; line-height: 1.6;">Piezas que trascienden tendencias y géneros</p>
+      </div>
+      <div>
+       <div style="font-size: 48px; margin-bottom: 16px;">
+        🧵
+       </div>
+       <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 12px; color: #5D6A49;">Calidad Premium</h3>
+       <p style="color: #6c757d; line-height: 1.6;">Materiales de lujo seleccionados cuidadosamente</p>
+      </div>
+      <div>
+       <div style="font-size: 48px; margin-bottom: 16px;">
+        🚚
+       </div>
+       <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 12px; color: #5D6A49;">Envío Gratuito</h3>
+       <p style="color: #6c757d; line-height: 1.6;">En todos los pedidos superiores a $1,000 MXN</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- CTA Section -->
+   <section style="padding: 80px 20px; background: #f8f9fa; text-align: center;">
+    <div style="max-width: 600px; margin: 0 auto;">
+     <h2 style="font-size: 36px; font-weight: 700; margin-bottom: 24px; color: #5D6A49;">Únete a la Revolución</h2>
+     <p style="font-size: 18px; color: #6c757d; margin-bottom: 32px; line-height: 1.6;">Sé parte de una comunidad que celebra la individualidad y la expresión sin límites</p><button onclick="enterShop()" style="background: #5D6A49; color: white; border: none; padding: 16px 40px; border-radius: 8px; font-family: 'Josefin Sans', sans-serif; font-size: 16px; font-weight: 700; cursor: pointer; transition: all 0.3s ease; text-transform: uppercase; letter-spacing: 1px;"> Comenzar a Comprar </button>
+    </div>
+   </section>
+  </div><!-- Main Content -->
+  <div class="container" id="shopPage" style="display: none;"><!-- Hero Section -->
+   <section class="hero">
+    <h1>GENDERLESS FASHION</h1>
+    <p>Descubre nuestra colección premium que trasciende géneros y redefine la elegancia contemporánea</p>
+   </section><!-- Mobile Filter Button -->
+   <div style="display: none; margin-bottom: 20px;" id="mobileFilterButton"><button onclick="toggleMobileFilters()" style="width: 100%; background: white; border: 2px solid #5D6A49; padding: 14px 20px; border-radius: 12px; font-family: 'Josefin Sans', sans-serif; font-size: 16px; font-weight: 700; cursor: pointer; transition: all 0.3s ease; color: #5D6A49; display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: 0 4px 12px rgba(93, 106, 73, 0.1);"> <span style="font-size: 20px;">🔍</span> <span>Filtros</span> <span id="filterCount" style="background: #5D6A49; color: white; border-radius: 50%; width: 24px; height: 24px; display: none; align-items: center; justify-content: center; font-size: 12px; margin-left: auto;"></span> </button>
+   </div><!-- Main Layout with Filters and Products -->
+   <div style="display: grid; grid-template-columns: 280px 1fr; gap: 32px; margin-bottom: 40px;"><!-- Filter Sidebar -->
+    <aside id="filterSidebar" style="background: white; border-radius: 16px; padding: 24px; box-shadow: 0 8px 32px rgba(93, 106, 73, 0.08); height: fit-content; position: sticky; top: 90px;">
+     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+      <h2 style="font-size: 18px; font-weight: 700; color: #5D6A49;">Filtros</h2>
+      <div style="display: flex; gap: 8px; align-items: center;"><button class="btn btn-secondary" onclick="resetFilters()" style="padding: 4px 8px; font-size: 10px;">Limpiar</button> <button id="closeMobileFilters" onclick="toggleMobileFilters()" style="display: none; background: none; border: none; font-size: 24px; cursor: pointer; color: #5D6A49; padding: 0; line-height: 1;">×</button>
+      </div>
+     </div><!-- Filtros Principales -->
+     <div style="margin-bottom: 24px;">
+      <h3 style="font-size: 12px; font-weight: 700; color: #5D6A49; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px;">Principales</h3><!-- Estilo Filter -->
+      <div style="margin-bottom: 16px;"><label class="form-label" style="margin-bottom: 8px; font-size: 13px;">Estilo</label>
+       <div style="display: flex; gap: 6px; flex-wrap: wrap;"><button class="filter-chip" data-filter="style" data-value="minimal" onclick="toggleFilterChip(this)" style="font-size: 11px; padding: 6px 12px;">Minimal</button> <button class="filter-chip" data-filter="style" data-value="oversized" onclick="toggleFilterChip(this)" style="font-size: 11px; padding: 6px 12px;">Oversized</button> <button class="filter-chip" data-filter="style" data-value="tailored" onclick="toggleFilterChip(this)" style="font-size: 11px; padding: 6px 12px;">Tailored</button> <button class="filter-chip" data-filter="style" data-value="casual" onclick="toggleFilterChip(this)" style="font-size: 11px; padding: 6px 12px;">Casual</button> <button class="filter-chip" data-filter="style" data-value="formal" onclick="toggleFilterChip(this)" style="font-size: 11px; padding: 6px 12px;">Formal</button>
+       </div>
+      </div><!-- Color Filter -->
+      <div style="margin-bottom: 16px;"><label class="form-label" style="margin-bottom: 8px; font-size: 13px;">Color</label>
+       <div style="display: flex; gap: 10px; flex-wrap: wrap;"><button class="color-filter-btn" data-filter="color" data-value="negro" onclick="toggleColorFilter(this)" style="background: #000; width: 36px; height: 36px;"></button> <button class="color-filter-btn" data-filter="color" data-value="blanco" onclick="toggleColorFilter(this)" style="background: #fff; border: 2px solid #e9ecef; width: 36px; height: 36px;"></button> <button class="color-filter-btn" data-filter="color" data-value="gris" onclick="toggleColorFilter(this)" style="background: #6c757d; width: 36px; height: 36px;"></button> <button class="color-filter-btn" data-filter="color" data-value="beige" onclick="toggleColorFilter(this)" style="background: #d4c5b0; width: 36px; height: 36px;"></button> <button class="color-filter-btn" data-filter="color" data-value="azul" onclick="toggleColorFilter(this)" style="background: #4a5f7f; width: 36px; height: 36px;"></button>
+       </div>
+      </div><!-- Talla Filter -->
+      <div style="margin-bottom: 16px;"><label class="form-label" style="margin-bottom: 8px; font-size: 13px;">Talla</label>
+       <div style="display: flex; gap: 6px; flex-wrap: wrap;"><button class="filter-chip" data-filter="size" data-value="xs" onclick="toggleFilterChip(this)" style="font-size: 11px; padding: 6px 12px;">XS</button> <button class="filter-chip" data-filter="size" data-value="s" onclick="toggleFilterChip(this)" style="font-size: 11px; padding: 6px 12px;">S</button> <button class="filter-chip" data-filter="size" data-value="m" onclick="toggleFilterChip(this)" style="font-size: 11px; padding: 6px 12px;">M</button> <button class="filter-chip" data-filter="size" data-value="l" onclick="toggleFilterChip(this)" style="font-size: 11px; padding: 6px 12px;">L</button> <button class="filter-chip" data-filter="size" data-value="xl" onclick="toggleFilterChip(this)" style="font-size: 11px; padding: 6px 12px;">XL</button>
+       </div>
+      </div><!-- Price Range Filter -->
+      <div style="margin-bottom: 16px;"><label class="form-label" style="margin-bottom: 8px; font-size: 13px;">Precio</label>
+       <div style="display: flex; gap: 6px; flex-wrap: wrap;"><button class="filter-chip" data-filter="price" data-value="0-1000" onclick="toggleFilterChip(this)" style="font-size: 10px; padding: 6px 10px;">-$1,000</button> <button class="filter-chip" data-filter="price" data-value="1000-1500" onclick="toggleFilterChip(this)" style="font-size: 10px; padding: 6px 10px;">$1K-1.5K</button> <button class="filter-chip" data-filter="price" data-value="1500-2000" onclick="toggleFilterChip(this)" style="font-size: 10px; padding: 6px 10px;">$1.5K-2K</button> <button class="filter-chip" data-filter="price" data-value="2000+" onclick="toggleFilterChip(this)" style="font-size: 10px; padding: 6px 10px;">+$2,000</button>
+       </div>
+      </div>
+     </div><!-- Filtros Secundarios -->
+     <div style="margin-bottom: 20px; padding-top: 20px; border-top: 1px solid #e9ecef;">
+      <h3 style="font-size: 12px; font-weight: 700; color: #5D6A49; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px;">Secundarios</h3><!-- Corte Filter -->
+      <div class="form-group" style="margin-bottom: 12px;"><label class="form-label" style="font-size: 13px; margin-bottom: 6px;">Corte</label> <select class="form-select" id="cutFilter" onchange="applyFilters()" style="font-size: 12px; padding: 8px;"> <option value="">Todos</option> <option value="slim">Slim Fit</option> <option value="regular">Regular Fit</option> <option value="relaxed">Relaxed Fit</option> <option value="oversized">Oversized</option> </select>
+      </div><!-- Temporada Filter -->
+      <div class="form-group" style="margin-bottom: 12px;"><label class="form-label" style="font-size: 13px; margin-bottom: 6px;">Temporada</label> <select class="form-select" id="seasonFilter" onchange="applyFilters()" style="font-size: 12px; padding: 8px;"> <option value="">Todas</option> <option value="primavera">Primavera</option> <option value="verano">Verano</option> <option value="otoño">Otoño</option> <option value="invierno">Invierno</option> </select>
+      </div><!-- Sort Filter -->
+      <div class="form-group" style="margin-bottom: 0;"><label class="form-label" style="font-size: 13px; margin-bottom: 6px;">Ordenar</label> <select class="form-select" id="sortFilter" onchange="applyFilters()" style="font-size: 12px; padding: 8px;"> <option value="">Predeterminado</option> <option value="price-asc">Precio ↑</option> <option value="price-desc">Precio ↓</option> <option value="name-asc">Nombre A-Z</option> <option value="name-desc">Nombre Z-A</option> </select>
+      </div>
+     </div><!-- Active Filters Display -->
+     <div id="activeFilters" style="margin-top: 16px; display: none;">
+      <div style="display: flex; flex-direction: column; gap: 8px;"><span style="font-size: 11px; font-weight: 600; color: #5D6A49; text-transform: uppercase;">Activos:</span>
+       <div id="filterTags" style="display: flex; gap: 6px; flex-wrap: wrap;"></div>
+      </div>
+     </div><!-- Results Count -->
+     <div id="resultsCount" style="margin-top: 16px; padding-top: 16px; border-top: 1px solid #e9ecef; font-size: 12px; color: #6c757d; text-align: center;"><strong id="productCount">12</strong> productos
+     </div>
+    </aside><!-- Products Section -->
+    <section><!-- Products Grid -->
+     <div class="products-grid" id="productsGrid"></div>
+    </section>
+   </div><!-- Reviews Section -->
+   <section class="reviews-section">
+    <h2 class="section-title">Reseñas de Clientes</h2>
+    <div class="review-tabs">
+     <div class="review-tab active" onclick="switchReviewTab(this, 'web')">
+      Nuestra Web
+     </div>
+     <div class="review-tab" onclick="switchReviewTab(this, 'amazon')">
+      Experiencias de la comunidad
+     </div>
+    </div>
+    <div id="web-reviews" class="review-content">
+     <div class="review-item">
+      <div class="review-header"><span class="reviewer-name">Alex M.</span> <span class="review-rating">★★★★★</span>
+      </div>
+      <div class="review-text">
+       La calidad es excepcional. El diseño genderless es exactamente lo que buscaba. Tallas perfectas y envío rápido.
+      </div>
+     </div>
+     <div class="review-item">
+      <div class="review-header"><span class="reviewer-name">Sam R.</span> <span class="review-rating">★★★★☆</span>
+      </div>
+      <div class="review-text">
+       Materiales premium y acabados impecables. La filosofía de la marca se refleja en cada detalle.
+      </div>
+     </div>
+     <div class="review-item">
+      <div class="review-header"><span class="reviewer-name">Jordan L.</span> <span class="review-rating">★★★★★</span>
+      </div>
+      <div class="review-text">
+       Vernácula Verge ha redefinido mi guardarropa. Piezas versátiles que trascienden géneros.
+      </div>
+     </div>
+    </div>
+    <div id="amazon-reviews" class="review-content" style="display: none;">
+     <div class="review-item">
+      <div class="review-header"><span class="reviewer-name">Miembro de la comunidad</span> <span class="review-rating">★★★★★</span>
+      </div>
+      <div class="review-text">
+       Increíble experiencia con la marca. La filosofía genderless se refleja en cada detalle y la calidad es excepcional.
+      </div>
+     </div>
+     <div class="review-item">
+      <div class="review-header"><span class="reviewer-name">Usuario verificado</span> <span class="review-rating">★★★★☆</span>
+      </div>
+      <div class="review-text">
+       Parte de la comunidad desde hace meses. La consistencia en diseño y valores es lo que más me gusta de Vernácula Verge.
+      </div>
+     </div>
+    </div>
+   </section><!-- Stock Notification Section -->
+   <section class="stock-notification">
+    <h2 class="section-title">Notificaciones de Stock</h2>
+    <p style="margin-bottom: 20px; color: #6c757d;">Suscríbete para recibir alertas cuando tus productos favoritos estén disponibles</p>
+    <form onsubmit="subscribeToStock(event)">
+     <div class="form-group"><label class="form-label">Producto de Interés</label> <select class="form-select" id="stockProduct" required> <option value="">Selecciona un producto</option> <option value="blazer-minimal">Blazer Minimal - Negro</option> <option value="camisa-oversized">Camisa Oversized - Blanco</option> <option value="pantalon-wide">Pantalón Wide - Beige</option> <option value="jersey-cashmere">Jersey Cashmere - Gris</option> </select>
+     </div>
+     <div class="form-group"><label class="form-label">Talla Preferida</label> <select class="form-select" required> <option value="">Selecciona talla</option> <option value="xs">XS</option> <option value="s">S</option> <option value="m">M</option> <option value="l">L</option> <option value="xl">XL</option> </select>
+     </div>
+     <div class="form-group"><label class="form-label">Email para Notificaciones</label> <input type="email" class="form-input" placeholder="tu@email.com" required>
+     </div><button type="submit" class="btn" style="width: 100%;">Suscribirme a Notificaciones</button>
+     <div class="success-message" id="stockSuccess">
+      ¡Suscripción activada! Te notificaremos cuando el producto esté disponible.
+     </div>
+    </form>
+   </section>
+  </div><!-- Cart Sidebar -->
+  <div class="cart-sidebar" id="cartSidebar">
+   <div class="cart-header">
+    <h3>Tu Carrito</h3><button class="close-btn" onclick="toggleCart()">×</button>
+   </div>
+   <div id="cartItems">
+    <div style="padding: 40px 24px; text-align: center; color: #6c757d;">
+     Tu carrito está vacío
+    </div>
+   </div>
+   <div class="cart-total" id="cartTotal" style="display: none;">
+    <div class="total-line"><span>Subtotal:</span> <span id="subtotal">€0</span>
+    </div>
+    <div class="total-line"><span>Envío:</span> <span>Gratuito</span>
+    </div>
+    <div class="total-line total-final"><span>Total:</span> <span id="total">€0</span>
+    </div><button class="btn" style="width: 100%; margin-top: 16px;" onclick="openCheckout()">Finalizar Compra</button>
+   </div>
+  </div><!-- Checkout Modal -->
+  <div class="modal" id="checkoutModal">
+   <div class="modal-content">
+    <div class="modal-header">
+     <h2 class="modal-title">Finalizar Compra</h2><button class="close-btn" onclick="closeModal('checkoutModal')">×</button>
+    </div>
+    <div class="modal-body"><!-- Selección de Envío -->
+     <div class="checkout-section">
+      <h3 class="section-title">Método de Entrega</h3>
+      <div class="shipping-option" onclick="selectShipping(this, 'pickup')">
+       <div class="shipping-type">
+        Recogida en Tienda
+       </div>
+       <div class="shipping-time">
+        Disponible hoy
+       </div>
+       <div class="shipping-price">
+        Gratuito
+       </div>
+      </div>
+      <div class="shipping-option" onclick="selectShipping(this, 'normal')">
+       <div class="shipping-type">
+        Envío Normal
+       </div>
+       <div class="shipping-time">
+        3-5 días laborables
+       </div>
+       <div class="shipping-price">
+        Gratuito
+       </div>
+      </div>
+      <div class="shipping-option" onclick="selectShipping(this, 'express')">
+       <div class="shipping-type">
+        Envío Express
+       </div>
+       <div class="shipping-time">
+        24-48 horas
+       </div>
+       <div class="shipping-price">
+        $259 MXN
+       </div>
+      </div>
+     </div><!-- Puntos de Recogida (solo si se selecciona pickup) -->
+     <div class="checkout-section" id="pickupSection" style="display: none;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+       <h3 class="section-title" style="margin-bottom: 0;">Puntos de Recogida</h3><button class="btn btn-secondary" onclick="openMapModal()" style="padding: 8px 16px; font-size: 12px;">Ver Mapa 🗺️</button>
+      </div>
+      <div class="pickup-location" onclick="selectPickup(this)" data-lat="19.4326" data-lng="-99.1332">
+       <div class="location-name">
+        Vernácula Verge Flagship
+       </div>
+       <div class="location-address">
+        Av. Presidente Masaryk 360, Polanco, CDMX
+       </div>
+       <div class="location-hours">
+        Lun-Sáb: 10:00-20:00
+       </div>
+      </div>
+      <div class="pickup-location" onclick="selectPickup(this)" data-lat="19.4284" data-lng="-99.1677">
+       <div class="location-name">
+        Concept Store Roma Norte
+       </div>
+       <div class="location-address">
+        Av. Álvaro Obregón 185, Roma Norte, CDMX
+       </div>
+       <div class="location-hours">
+        Mar-Dom: 11:00-21:00
+       </div>
+      </div>
+      <div class="pickup-location" onclick="selectPickup(this)" data-lat="19.4200" data-lng="-99.1677">
+       <div class="location-name">
+        Atelier Condesa
+       </div>
+       <div class="location-address">
+        Av. Michoacán 30, Condesa, CDMX
+       </div>
+       <div class="location-hours">
+        Lun-Sáb: 10:30-20:30
+       </div>
+      </div>
+     </div><button class="btn" style="width: 100%; margin-top: 24px;" onclick="completeOrder()">Confirmar Pedido</button>
+    </div>
+   </div>
+  </div><!-- Stock Notification Modal -->
+  <div class="modal" id="stockModal">
+   <div class="modal-content">
+    <div class="modal-header">
+     <h2 class="modal-title">Notificaciones de Stock</h2><button class="close-btn" onclick="closeModal('stockModal')">×</button>
+    </div>
+    <div class="modal-body">
+     <p style="margin-bottom: 20px; color: #6c757d;">Gestiona tus suscripciones a notificaciones de stock</p>
+     <div style="background: #f8f9fa; padding: 16px; border-radius: 8px; margin-bottom: 20px;">
+      <h4 style="margin-bottom: 12px;">Suscripciones Activas:</h4>
+      <div id="activeSubscriptions">
+       <p style="color: #6c757d; font-style: italic;">No tienes suscripciones activas</p>
+      </div>
+     </div><button class="btn" style="width: 100%;" onclick="closeModal('stockModal')">Cerrar</button>
+    </div>
+   </div>
+  </div><!-- Map Modal -->
+  <div class="modal" id="mapModal">
+   <div class="modal-content" style="max-width: 800px;">
+    <div class="modal-header">
+     <h2 class="modal-title">Puntos de Recogida - Ciudad de México</h2><button class="close-btn" onclick="closeModal('mapModal')">×</button>
+    </div>
+    <div class="modal-body">
+     <div id="mapContainer" style="width: 100%; height: 400px; background: linear-gradient(135deg, #e8f5e8 0%, #f0f8f0 100%); border-radius: 12px; position: relative; overflow: hidden; margin-bottom: 20px;"><!-- Mapa SVG de Ciudad de México -->
+      <svg viewbox="0 0 800 400" style="width: 100%; height: 100%;"><!-- Fondo del mapa --> <rect width="800" height="400" fill="#f0f8f0" /> <!-- Calles principales --> <line x1="100" y1="200" x2="700" y2="200" stroke="#d0d0d0" stroke-width="3" /> <line x1="200" y1="50" x2="200" y2="350" stroke="#d0d0d0" stroke-width="3" /> <line x1="400" y1="50" x2="400" y2="350" stroke="#d0d0d0" stroke-width="3" /> <line x1="600" y1="50" x2="600" y2="350" stroke="#d0d0d0" stroke-width="3" /> <!-- Áreas de colonias --> <rect x="150" y="80" width="150" height="100" fill="rgba(5, 45, 41, 0.1)" rx="8" /> <text x="225" y="135" text-anchor="middle" font-size="12" fill="#052d29" font-weight="bold">
+        Polanco
+       </text> <rect x="350" y="150" width="150" height="100" fill="rgba(5, 45, 41, 0.1)" rx="8" /> <text x="425" y="205" text-anchor="middle" font-size="12" fill="#052d29" font-weight="bold">
+        Roma Norte
+       </text> <rect x="450" y="250" width="150" height="100" fill="rgba(5, 45, 41, 0.1)" rx="8" /> <text x="525" y="305" text-anchor="middle" font-size="12" fill="#052d29" font-weight="bold">
+        Condesa
+       </text> <!-- Marcadores de tiendas --> <g class="store-marker" onclick="selectStoreFromMap(0)" style="cursor: pointer;">
+        <circle cx="225" cy="120" r="12" fill="#052d29" />
+        <text x="225" y="126" text-anchor="middle" font-size="14" fill="white">
+         🏪
+        </text>
+        <text x="225" y="145" text-anchor="middle" font-size="10" fill="#052d29" font-weight="bold">
+         Flagship
+        </text>
+       </g> <g class="store-marker" onclick="selectStoreFromMap(1)" style="cursor: pointer;">
+        <circle cx="425" cy="190" r="12" fill="#052d29" />
+        <text x="425" y="196" text-anchor="middle" font-size="14" fill="white">
+         🏪
+        </text>
+        <text x="425" y="215" text-anchor="middle" font-size="10" fill="#052d29" font-weight="bold">
+         Roma Norte
+        </text>
+       </g> <g class="store-marker" onclick="selectStoreFromMap(2)" style="cursor: pointer;">
+        <circle cx="525" cy="290" r="12" fill="#052d29" />
+        <text x="525" y="296" text-anchor="middle" font-size="14" fill="white">
+         🏪
+        </text>
+        <text x="525" y="315" text-anchor="middle" font-size="10" fill="#052d29" font-weight="bold">
+         Condesa
+        </text>
+       </g>
+      </svg>
+     </div>
+     <div id="selectedStoreInfo" style="background: #f8f9fa; padding: 20px; border-radius: 12px; display: none;">
+      <h4 style="margin-bottom: 12px; color: #052d29;">Tienda Seleccionada</h4>
+      <div id="storeDetails"></div><button class="btn" style="margin-top: 16px; width: 100%;" onclick="confirmStoreSelection()">Seleccionar Esta Tienda</button>
+     </div>
+     <div style="margin-top: 20px;">
+      <h4 style="margin-bottom: 16px; color: #052d29;">Todas las Ubicaciones</h4>
+      <div class="pickup-location" onclick="selectStoreFromMap(0)" style="margin-bottom: 12px;">
+       <div class="location-name">
+        Vernácula Verge Flagship
+       </div>
+       <div class="location-address">
+        Av. Presidente Masaryk 360, Polanco, CDMX
+       </div>
+       <div class="location-hours">
+        Lun-Sáb: 10:00-20:00
+       </div>
+      </div>
+      <div class="pickup-location" onclick="selectStoreFromMap(1)" style="margin-bottom: 12px;">
+       <div class="location-name">
+        Concept Store Roma Norte
+       </div>
+       <div class="location-address">
+        Av. Álvaro Obregón 185, Roma Norte, CDMX
+       </div>
+       <div class="location-hours">
+        Mar-Dom: 11:00-21:00
+       </div>
+      </div>
+      <div class="pickup-location" onclick="selectStoreFromMap(2)">
+       <div class="location-name">
+        Atelier Condesa
+       </div>
+       <div class="location-address">
+        Av. Michoacán 30, Condesa, CDMX
+       </div>
+       <div class="location-hours">
+        Lun-Sáb: 10:30-20:30
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div><!-- Product Detail Modal -->
+  <div class="modal" id="productModal">
+   <div class="modal-content" style="max-width: 900px;">
+    <div class="modal-header">
+     <h2 class="modal-title" id="productModalTitle">Producto</h2><button class="close-btn" onclick="closeModal('productModal')">×</button>
+    </div>
+    <div class="modal-body">
+     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-bottom: 40px;"><!-- Product Image -->
+      <div class="product-image" style="background: linear-gradient(45deg, #f8f9fa, #e9ecef); border-radius: 16px; height: 400px; display: flex; align-items: center; justify-content: center; position: relative;">
+       <div style="display: flex; align-items: center; justify-content: center; font-size: 16px; color: #6c757d; text-align: center;">
+        Imagen del producto
+       </div>
+       <div id="productModalBadge" class="product-badge" style="display: none;"></div>
+      </div><!-- Product Info -->
+      <div>
+       <h3 id="productModalName" style="font-size: 28px; font-weight: 700; margin-bottom: 12px; color: #052d29;">Blazer Minimal</h3>
+       <p id="productModalDescription" style="font-size: 16px; color: #6c757d; margin-bottom: 20px;">Corte arquitectónico en lana premium</p>
+       <div id="productModalPrice" style="font-size: 32px; font-weight: 700; color: #052d29; margin-bottom: 24px;">
+        $1,590 MXN
+       </div><!-- Size Selection -->
+       <div style="margin-bottom: 24px;"><label class="form-label">Talla</label>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap;"><button class="size-btn" onclick="selectSize(this, 'XS')">XS</button> <button class="size-btn" onclick="selectSize(this, 'S')">S</button> <button class="size-btn" onclick="selectSize(this, 'M')">M</button> <button class="size-btn" onclick="selectSize(this, 'L')">L</button> <button class="size-btn" onclick="selectSize(this, 'XL')">XL</button>
+        </div>
+       </div><!-- Color Selection -->
+       <div style="margin-bottom: 24px;"><label class="form-label">Color</label>
+        <div style="display: flex; gap: 12px;">
+         <div class="color-option selected" onclick="selectColor(this, 'Negro')" style="background: #000; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; border: 2px solid #e9ecef; position: relative;"></div>
+         <div class="color-option" onclick="selectColor(this, 'Blanco')" style="background: #fff; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; border: 2px solid #e9ecef; position: relative;"></div>
+         <div class="color-option" onclick="selectColor(this, 'Gris')" style="background: #6c757d; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; border: 2px solid #e9ecef; position: relative;"></div>
+        </div>
+       </div><!-- Product Details -->
+       <div style="background: #f8f9fa; padding: 20px; border-radius: 12px; margin-bottom: 24px;">
+        <h4 style="margin-bottom: 12px; color: #052d29;">Detalles del Producto</h4>
+        <ul id="productModalDetails" style="list-style: none; padding: 0;">
+         <li style="margin-bottom: 8px; display: flex; align-items: center;"><span style="margin-right: 8px;">🧵</span> Material: Lana premium 100%</li>
+         <li style="margin-bottom: 8px; display: flex; align-items: center;"><span style="margin-right: 8px;">✂️</span> Corte: Arquitectónico minimalista</li>
+         <li style="margin-bottom: 8px; display: flex; align-items: center;"><span style="margin-right: 8px;">🌱</span> Sostenible: Producción ética</li>
+         <li style="margin-bottom: 8px; display: flex; align-items: center;"><span style="margin-right: 8px;">🚚</span> Envío: Gratuito en pedidos +$1000</li>
+        </ul>
+       </div><!-- Action Buttons -->
+       <div style="display: flex; gap: 12px; margin-bottom: 24px;"><button class="btn" id="addToCartBtn" style="flex: 2;" onclick="addToCartFromModal()">Añadir al Carrito</button> <button class="btn btn-secondary" onclick="toggleProductNotifications()" style="flex: 1;">🔔</button>
+       </div>
+      </div>
+     </div><!-- Product Tabs -->
+     <div class="product-tabs">
+      <div class="product-tab active" onclick="switchProductTab(this, 'reviews')">
+       Reseñas
+      </div>
+      <div class="product-tab" onclick="switchProductTab(this, 'notifications')">
+       Notificaciones
+      </div>
+      <div class="product-tab" onclick="switchProductTab(this, 'care')">
+       Cuidados
+      </div>
+     </div><!-- Reviews Tab -->
+     <div id="product-reviews" class="product-tab-content">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+       <h3 style="color: #052d29;">Reseñas de Clientes</h3>
+       <div style="display: flex; align-items: center; gap: 16px;">
+        <div style="text-align: center;">
+         <div style="font-size: 24px; font-weight: 700; color: #052d29;">
+          4.8
+         </div>
+         <div style="color: #ffc107; font-size: 16px;">
+          ★★★★★
+         </div>
+         <div style="font-size: 12px; color: #6c757d;">
+          128 reseñas
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="review-tabs" style="margin-bottom: 20px;">
+       <div class="review-tab active" onclick="switchReviewTab(this, 'product-web')">
+        Nuestra Web
+       </div>
+       <div class="review-tab" onclick="switchReviewTab(this, 'product-amazon')">
+        Experiencias de la comunidad
+       </div>
+      </div>
+      <div id="product-web-reviews" class="review-content">
+       <div class="review-item">
+        <div class="review-header"><span class="reviewer-name">María C.</span> <span class="review-rating">★★★★★</span>
+        </div>
+        <div class="review-text">
+         Increíble calidad y diseño. El corte es perfecto y se adapta a cualquier ocasión. Definitivamente volveré a comprar.
+        </div>
+       </div>
+       <div class="review-item">
+        <div class="review-header"><span class="reviewer-name">Alex R.</span> <span class="review-rating">★★★★☆</span>
+        </div>
+        <div class="review-text">
+         Muy satisfecho con la compra. El material es premium y el diseño genderless es exactamente lo que buscaba.
+        </div>
+       </div>
+       <div class="review-item">
+        <div class="review-header"><span class="reviewer-name">Sam L.</span> <span class="review-rating">★★★★★</span>
+        </div>
+        <div class="review-text">
+         Excelente inversión. La prenda tiene una calidad excepcional y el servicio al cliente es impecable.
+        </div>
+       </div>
+      </div>
+      <div id="product-amazon-reviews" class="review-content" style="display: none;">
+       <div class="review-item">
+        <div class="review-header"><span class="reviewer-name">Miembro activo</span> <span class="review-rating">★★★★★</span>
+        </div>
+        <div class="review-text">
+         Experiencia increíble con la comunidad Vernácula Verge. El producto llegó perfectamente y la calidad superó mis expectativas.
+        </div>
+       </div>
+       <div class="review-item">
+        <div class="review-header"><span class="reviewer-name">Usuario de la comunidad</span> <span class="review-rating">★★★★☆</span>
+        </div>
+        <div class="review-text">
+         Segunda compra con la marca. La comunidad es increíble y la consistencia en calidad es notable.
+        </div>
+       </div>
+      </div>
+     </div><!-- Notifications Tab -->
+     <div id="product-notifications" class="product-tab-content" style="display: none;">
+      <h3 style="color: #052d29; margin-bottom: 20px;">Notificaciones de Stock</h3>
+      <p style="margin-bottom: 20px; color: #6c757d;">Recibe alertas cuando este producto esté disponible en tu talla y color preferidos</p>
+      <form onsubmit="subscribeToProductStock(event)">
+       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px;">
+        <div class="form-group"><label class="form-label">Talla Preferida</label> <select class="form-select" id="notificationSize" required> <option value="">Selecciona talla</option> <option value="xs">XS</option> <option value="s">S</option> <option value="m">M</option> <option value="l">L</option> <option value="xl">XL</option> </select>
+        </div>
+        <div class="form-group"><label class="form-label">Color Preferido</label> <select class="form-select" id="notificationColor" required> <option value="">Selecciona color</option> <option value="negro">Negro</option> <option value="blanco">Blanco</option> <option value="gris">Gris</option> </select>
+        </div>
+       </div>
+       <div class="form-group"><label class="form-label">Email para Notificaciones</label> <input type="email" class="form-input" placeholder="tu@email.com" required>
+       </div><button type="submit" class="btn" style="width: 100%;">Activar Notificaciones</button>
+       <div class="success-message" id="productStockSuccess">
+        ¡Notificaciones activadas! Te avisaremos cuando esté disponible.
+       </div>
+      </form><!-- Active Notifications for this product -->
+      <div style="background: #f8f9fa; padding: 20px; border-radius: 12px; margin-top: 24px;">
+       <h4 style="margin-bottom: 12px; color: #052d29;">Tus Notificaciones Activas</h4>
+       <div id="productActiveNotifications">
+        <p style="color: #6c757d; font-style: italic;">No tienes notificaciones activas para este producto</p>
+       </div>
+      </div>
+     </div><!-- Care Tab -->
+     <div id="product-care" class="product-tab-content" style="display: none;">
+      <h3 style="color: #052d29; margin-bottom: 20px;">Instrucciones de Cuidado</h3>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+       <div style="background: #f8f9fa; padding: 20px; border-radius: 12px;">
+        <h4 style="margin-bottom: 12px; color: #052d29; display: flex; align-items: center;"><span style="margin-right: 8px;">🧼</span> Lavado</h4>
+        <ul style="list-style: none; padding: 0; color: #6c757d;">
+         <li style="margin-bottom: 8px;">• Lavar en seco preferiblemente</li>
+         <li style="margin-bottom: 8px;">• Si lavas en casa: agua fría (30°C máx)</li>
+         <li style="margin-bottom: 8px;">• Usar detergente suave</li>
+         <li>• No usar blanqueador</li>
+        </ul>
+       </div>
+       <div style="background: #f8f9fa; padding: 20px; border-radius: 12px;">
+        <h4 style="margin-bottom: 12px; color: #052d29; display: flex; align-items: center;"><span style="margin-right: 8px;">🌡️</span> Secado</h4>
+        <ul style="list-style: none; padding: 0; color: #6c757d;">
+         <li style="margin-bottom: 8px;">• Secar al aire libre</li>
+         <li style="margin-bottom: 8px;">• Evitar luz solar directa</li>
+         <li style="margin-bottom: 8px;">• No usar secadora</li>
+         <li>• Colgar en percha adecuada</li>
+        </ul>
+       </div>
+       <div style="background: #f8f9fa; padding: 20px; border-radius: 12px;">
+        <h4 style="margin-bottom: 12px; color: #052d29; display: flex; align-items: center;"><span style="margin-right: 8px;">👔</span> Planchado</h4>
+        <ul style="list-style: none; padding: 0; color: #6c757d;">
+         <li style="margin-bottom: 8px;">• Temperatura media (150°C)</li>
+         <li style="margin-bottom: 8px;">• Usar paño protector</li>
+         <li style="margin-bottom: 8px;">• Planchar del revés</li>
+         <li>• Vapor suave permitido</li>
+        </ul>
+       </div>
+       <div style="background: #f8f9fa; padding: 20px; border-radius: 12px;">
+        <h4 style="margin-bottom: 12px; color: #052d29; display: flex; align-items: center;"><span style="margin-right: 8px;">🏠</span> Almacenamiento</h4>
+        <ul style="list-style: none; padding: 0; color: #6c757d;">
+         <li style="margin-bottom: 8px;">• Guardar en percha</li>
+         <li style="margin-bottom: 8px;">• Lugar seco y ventilado</li>
+         <li style="margin-bottom: 8px;">• Proteger de polillas</li>
+         <li>• Revisar periódicamente</li>
+        </ul>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div><!-- Notification Toast -->
+  <div class="notification-toast" id="notificationToast"></div><!-- Mobile Filter Overlay -->
+  <div id="filterOverlay" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background: rgba(0, 0, 0, 0.5); z-index: 999;" onclick="toggleMobileFilters()"></div>
+  <script>
+        let cart = [];
+        let subscriptions = [];
+        let activeFilters = {
+            style: [],
+            color: [],
+            size: [],
+            price: [],
+            cut: '',
+            season: ''
+        };
+        
+        // Product Database
+        const allProducts = [
+            {
+                id: 'blazer-minimal',
+                name: 'Blazer Minimal',
+                description: 'Corte arquitectónico en lana premium',
+                price: 1590,
+                image: 'Blazer.jpeg', // Espacio para imagen
+                category: 'superior',
+                badge: 'NUEVO',
+                available: true
+            },
+            {
+                id: 'camisa-oversized',
+                name: 'Camisa Oversized',
+                description: 'Algodón orgánico de máxima calidad',
+                price: 890,
+                image: 'Over.jpg', // Espacio para imagen
+                category: 'superior',
+                badge: null,
+                available: true
+            },
+            {
+                id: 'pantalon-wide',
+                name: 'Pantalón Wide',
+                description: 'Silueta fluida en mezcla de lino',
+                price: 1290,
+                image: 'Wide.jpg', // Espacio para imagen
+                category: 'inferior',
+                badge: 'AGOTADO',
+                available: false
+            },
+            {
+                id: 'jersey-cashmere',
+                name: 'Jersey Cashmere',
+                description: 'Cashmere 100% de Mongolia',
+                price: 1790,
+                image: 'Jersey.jpg', // Espacio para imagen
+                category: 'abrigo',
+                badge: null,
+                available: true
+            },
+            {
+                id: 'abrigo-lana',
+                name: 'Abrigo de Lana',
+                description: 'Diseño atemporal en lana merino',
+                price: 2490,
+                image: 'Abrigo.jpg',
+                category: 'abrigo',
+                badge: 'NUEVO',
+                available: true
+            },
+            {
+                id: 'camiseta-basica',
+                name: 'Camiseta Básica',
+                description: 'Esencial en algodón pima',
+                price: 590,
+                image: 'Camiseta.jpg', // Espacio para imagen
+                category: 'superior',
+                badge: null,
+                available: true
+            },
+            {
+                id: 'pantalon-cargo',
+                name: 'Pantalón Cargo',
+                description: 'Funcionalidad y estilo urbano',
+                price: 1390,
+                image: 'Cargo.jpg', // Espacio para imagen
+                category: 'inferior',
+                badge: null,
+                available: true
+            },
+            {
+                id: 'sudadera-premium',
+                name: 'Sudadera Premium',
+                description: 'Algodón francés de lujo',
+                price: 1190,
+                image: 'Sudadera.JPG', // Espacio para imagen
+                category: 'superior',
+                badge: null,
+                available: true
+            },
+            {
+                id: 'shorts-tailored',
+                name: 'Shorts Tailored',
+                description: 'Corte sastre en lino',
+                price: 890,
+                image: 'Short.jpg', // Espacio para imagen
+                category: 'inferior',
+                badge: 'AGOTADO',
+                available: false
+            },
+            {
+                id: 'chaleco-estructurado',
+                name: 'Chaleco Estructurado',
+                description: 'Pieza statement versátil',
+                price: 1490,
+                image: 'Chaleco.jpg', // Espacio para imagen
+                category: 'superior',
+                badge: 'NUEVO',
+                available: true
+            },
+            {
+                id: 'bufanda-seda',
+                name: 'Bufanda de Seda',
+                description: 'Seda italiana premium',
+                price: 790,
+                image: 'Bufanda.jpg', // Espacio para imagen
+                category: 'accesorio',
+                badge: null,
+                available: true
+            },
+            {
+                id: 'gorro-lana',
+                name: 'Gorro de Lana',
+                description: 'Cachemira suave y cálida',
+                price: 590,
+                image: 'Gorro.jpg', // Espacio para imagen
+                category: 'accesorio',
+                badge: null,
+                available: true
+            }
+        ];
+        
+        let filteredProducts = [...allProducts];
+
+        // Mobile Filter Functions
+        function toggleMobileFilters() {
+            const filterSidebar = document.getElementById('filterSidebar');
+            const filterOverlay = document.getElementById('filterOverlay');
+            
+            if (filterSidebar.classList.contains('open')) {
+                filterSidebar.classList.remove('open');
+                filterOverlay.style.display = 'none';
+                document.body.style.overflow = '';
+            } else {
+                filterSidebar.classList.add('open');
+                filterOverlay.style.display = 'block';
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        // Filter Chip Functions
+        function toggleFilterChip(button) {
+            const filterType = button.getAttribute('data-filter');
+            const filterValue = button.getAttribute('data-value');
+            
+            button.classList.toggle('active');
+            
+            if (button.classList.contains('active')) {
+                if (!activeFilters[filterType].includes(filterValue)) {
+                    activeFilters[filterType].push(filterValue);
+                }
+            } else {
+                activeFilters[filterType] = activeFilters[filterType].filter(v => v !== filterValue);
+            }
+            
+            applyFilters();
+        }
+        
+        function toggleColorFilter(button) {
+            const filterValue = button.getAttribute('data-value');
+            
+            button.classList.toggle('active');
+            
+            if (button.classList.contains('active')) {
+                if (!activeFilters.color.includes(filterValue)) {
+                    activeFilters.color.push(filterValue);
+                }
+            } else {
+                activeFilters.color = activeFilters.color.filter(v => v !== filterValue);
+            }
+            
+            applyFilters();
+        }
+
+        // Filter Functions
+        function applyFilters() {
+            const cutFilter = document.getElementById('cutFilter').value;
+            const seasonFilter = document.getElementById('seasonFilter').value;
+            const sort = document.getElementById('sortFilter').value;
+            
+            activeFilters.cut = cutFilter;
+            activeFilters.season = seasonFilter;
+            
+            // Start with all products
+            filteredProducts = [...allProducts];
+            
+            // Apply style filter
+            if (activeFilters.style.length > 0) {
+                // For demo purposes, filter by category as proxy for style
+                filteredProducts = filteredProducts.filter(p => {
+                    // Map styles to categories for demonstration
+                    if (activeFilters.style.includes('minimal') && p.category === 'superior') return true;
+                    if (activeFilters.style.includes('oversized') && p.category === 'abrigo') return true;
+                    if (activeFilters.style.includes('tailored') && p.category === 'inferior') return true;
+                    if (activeFilters.style.includes('casual') && p.category === 'accesorio') return true;
+                    return false;
+                });
+            }
+            
+            // Apply color filter (all products have these colors for demo)
+            // In real app, would filter by actual product colors
+            
+            // Apply size filter (all products have all sizes for demo)
+            // In real app, would filter by actual product sizes
+            
+            // Apply price filter
+            if (activeFilters.price.length > 0) {
+                filteredProducts = filteredProducts.filter(p => {
+                    return activeFilters.price.some(range => {
+                        if (range === '0-1000') return p.price <= 1000;
+                        if (range === '1000-1500') return p.price > 1000 && p.price <= 1500;
+                        if (range === '1500-2000') return p.price > 1500 && p.price <= 2000;
+                        if (range === '2000+') return p.price > 2000;
+                        return false;
+                    });
+                });
+            }
+            
+            // Apply cut filter (secondary)
+            if (activeFilters.cut) {
+                // For demo, filter by category
+                if (activeFilters.cut === 'slim') {
+                    filteredProducts = filteredProducts.filter(p => p.category === 'superior');
+                } else if (activeFilters.cut === 'oversized') {
+                    filteredProducts = filteredProducts.filter(p => p.category === 'abrigo');
+                }
+            }
+            
+            // Apply season filter (secondary)
+            if (activeFilters.season) {
+                // For demo, all products available in all seasons
+            }
+            
+            // Apply sorting
+            if (sort) {
+                if (sort === 'price-asc') {
+                    filteredProducts.sort((a, b) => a.price - b.price);
+                } else if (sort === 'price-desc') {
+                    filteredProducts.sort((a, b) => b.price - a.price);
+                } else if (sort === 'name-asc') {
+                    filteredProducts.sort((a, b) => a.name.localeCompare(b.name));
+                } else if (sort === 'name-desc') {
+                    filteredProducts.sort((a, b) => b.name.localeCompare(a.name));
+                }
+            }
+            
+            updateActiveFilters();
+            renderProducts();
+        }
+        
+        function resetFilters() {
+            // Reset active filters object
+            activeFilters = {
+                style: [],
+                color: [],
+                size: [],
+                price: [],
+                cut: '',
+                season: ''
+            };
+            
+            // Reset chip buttons
+            document.querySelectorAll('.filter-chip').forEach(chip => {
+                chip.classList.remove('active');
+            });
+            
+            // Reset color buttons
+            document.querySelectorAll('.color-filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Reset select dropdowns
+            document.getElementById('cutFilter').value = '';
+            document.getElementById('seasonFilter').value = '';
+            document.getElementById('sortFilter').value = '';
+            
+            applyFilters();
+        }
+        
+        function updateActiveFilters() {
+            const activeFiltersDiv = document.getElementById('activeFilters');
+            const filterTags = document.getElementById('filterTags');
+            const filterCount = document.getElementById('filterCount');
+            
+            const tags = [];
+            
+            // Style filters
+            activeFilters.style.forEach(style => {
+                const styleNames = {
+                    'minimal': 'Minimal',
+                    'oversized': 'Oversized',
+                    'tailored': 'Tailored',
+                    'casual': 'Casual',
+                    'formal': 'Formal'
+                };
+                tags.push(styleNames[style]);
+            });
+            
+            // Color filters
+            activeFilters.color.forEach(color => {
+                const colorNames = {
+                    'negro': 'Negro',
+                    'blanco': 'Blanco',
+                    'gris': 'Gris',
+                    'beige': 'Beige',
+                    'azul': 'Azul'
+                };
+                tags.push(colorNames[color]);
+            });
+            
+            // Size filters
+            activeFilters.size.forEach(size => {
+                tags.push(`Talla ${size.toUpperCase()}`);
+            });
+            
+            // Price filters
+            activeFilters.price.forEach(price => {
+                const priceNames = {
+                    '0-1000': 'Hasta $1,000',
+                    '1000-1500': '$1,000 - $1,500',
+                    '1500-2000': '$1,500 - $2,000',
+                    '2000+': 'Más de $2,000'
+                };
+                tags.push(priceNames[price]);
+            });
+            
+            // Cut filter
+            if (activeFilters.cut) {
+                const cutNames = {
+                    'slim': 'Slim Fit',
+                    'regular': 'Regular Fit',
+                    'relaxed': 'Relaxed Fit',
+                    'oversized': 'Oversized'
+                };
+                tags.push(cutNames[activeFilters.cut]);
+            }
+            
+            // Season filter
+            if (activeFilters.season) {
+                const seasonNames = {
+                    'primavera': 'Primavera',
+                    'verano': 'Verano',
+                    'otoño': 'Otoño',
+                    'invierno': 'Invierno'
+                };
+                tags.push(seasonNames[activeFilters.season]);
+            }
+            
+            // Sort
+            const sort = document.getElementById('sortFilter').value;
+            if (sort) {
+                const sortNames = {
+                    'price-asc': 'Precio ↑',
+                    'price-desc': 'Precio ↓',
+                    'name-asc': 'Nombre A-Z',
+                    'name-desc': 'Nombre Z-A'
+                };
+                tags.push(sortNames[sort]);
+            }
+            
+            // Update filter count badge
+            if (tags.length > 0) {
+                filterCount.textContent = tags.length;
+                filterCount.style.display = 'flex';
+                activeFiltersDiv.style.display = 'block';
+                filterTags.innerHTML = tags.map(tag => 
+                    `<span style="background: #5D6A49; color: white; padding: 4px 8px; border-radius: 12px; font-size: 10px; font-weight: 600;">${tag}</span>`
+                ).join('');
+            } else {
+                filterCount.style.display = 'none';
+                activeFiltersDiv.style.display = 'none';
+            }
+        }
+        
+        function renderProducts() {
+            const grid = document.getElementById('productsGrid');
+            const productCount = document.getElementById('productCount');
+            
+            productCount.textContent = filteredProducts.length;
+            
+            if (filteredProducts.length === 0) {
+                grid.innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 60px 20px; color: #6c757d;">
+                        <div style="font-size: 48px; margin-bottom: 16px;">🔍</div>
+                        <h3 style="font-size: 20px; margin-bottom: 8px;">No se encontraron productos</h3>
+                        <p>Intenta ajustar los filtros para ver más resultados</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            grid.innerHTML = filteredProducts.map(product => `
+                <div class="product-card" onclick="openProductModal('${product.id}')">
+                    <div class="product-image">
+                        ${product.image ? 
+                            `<img src="${product.image}" alt="${product.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                             <div class="product-image-placeholder" style="display: none;">Imagen de ${product.name}</div>` :
+                            `<div class="product-image-placeholder">Imagen de ${product.name}</div>`
+                        }
+                        ${product.badge ? `<div class="product-badge">${product.badge}</div>` : ''}
+                        <div class="color-dots">
+                            <div class="color-dot" style="background: #000;" title="Negro"></div>
+                            <div class="color-dot" style="background: #fff; border-color: #ddd;" title="Blanco"></div>
+                            <div class="color-dot" style="background: #6c757d;" title="Gris"></div>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">${product.name}</h3>
+                        <p class="product-description">${product.description}</p>
+                        <div class="product-price">$${product.price.toLocaleString()} MXN</div>
+                        <div class="product-actions">
+                            <button class="btn" ${!product.available ? 'disabled style="opacity: 0.5;"' : ''} onclick="event.stopPropagation(); addToCart('${product.id}', '${product.name}', ${product.price})">${product.available ? 'Añadir' : 'Agotado'}</button>
+                            <button class="btn btn-secondary" onclick="event.stopPropagation(); openProductModal('${product.id}')">Ver Más</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Cart Functions
+        function addToCart(id, name, price) {
+            const existingItem = cart.find(item => item.id === id);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ id, name, price, quantity: 1 });
+            }
+            updateCartUI();
+            showNotification(`${name} añadido al carrito`);
+        }
+
+        function updateCartUI() {
+            const cartCount = document.getElementById('cartCount');
+            const cartItems = document.getElementById('cartItems');
+            const cartTotal = document.getElementById('cartTotal');
+            const subtotal = document.getElementById('subtotal');
+            const total = document.getElementById('total');
+
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+            cartCount.textContent = totalItems;
+
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<div style="padding: 40px 24px; text-align: center; color: #6c757d;">Tu carrito está vacío</div>';
+                cartTotal.style.display = 'none';
+            } else {
+                cartItems.innerHTML = cart.map(item => {
+                    const productImage = getProductImage(item.id);
+                    return `
+                    <div class="cart-item">
+                        <div class="cart-item-image">
+                            ${productImage ? 
+                                `<img src="${productImage}" alt="${item.name}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 4px;" onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=\\'display: flex; align-items: center; justify-content: center; font-size: 10px; color: #6c757d; text-align: center;\\'>Sin imagen</div>';">` :
+                                `<div style="display: flex; align-items: center; justify-content: center; font-size: 10px; color: #6c757d; text-align: center;">Sin imagen</div>`
+                            }
+                        </div>
+                        <div class="cart-item-info">
+                            <div class="cart-item-name">${item.name}</div>
+                            <div class="cart-item-price">$${item.price.toLocaleString()} MXN x ${item.quantity}</div>
+                        </div>
+                    </div>
+                `;
+                }).join('');
+                cartTotal.style.display = 'block';
+                subtotal.textContent = `$${totalPrice.toLocaleString()} MXN`;
+                total.textContent = `$${totalPrice.toLocaleString()} MXN`;
+            }
+        }
+
+        function getProductImage(id) {
+            const product = allProducts.find(p => p.id === id);
+            return product ? product.image : '';
+        }
+
+        function toggleCart() {
+            const cartSidebar = document.getElementById('cartSidebar');
+            cartSidebar.classList.toggle('open');
+        }
+
+        // Checkout Functions
+        function openCheckout() {
+            if (cart.length === 0) {
+                showNotification('Tu carrito está vacío');
+                return;
+            }
+            
+            // Minimize cart sidebar
+            const cartSidebar = document.getElementById('cartSidebar');
+            cartSidebar.classList.remove('open');
+            
+            // Open checkout modal
+            document.getElementById('checkoutModal').style.display = 'block';
+        }
+
+        function selectShipping(element, type) {
+            document.querySelectorAll('.shipping-option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            element.classList.add('selected');
+
+            const pickupSection = document.getElementById('pickupSection');
+            if (type === 'pickup') {
+                pickupSection.style.display = 'block';
+            } else {
+                pickupSection.style.display = 'none';
+            }
+        }
+
+        function selectPickup(element) {
+            document.querySelectorAll('.pickup-location').forEach(loc => {
+                loc.classList.remove('selected');
+            });
+            element.classList.add('selected');
+        }
+
+        function completeOrder() {
+            showNotification('¡Pedido confirmado! Recibirás un email de confirmación');
+            cart = [];
+            updateCartUI();
+            closeModal('checkoutModal');
+            
+            // Close cart sidebar if it's open
+            const cartSidebar = document.getElementById('cartSidebar');
+            if (cartSidebar.classList.contains('open')) {
+                cartSidebar.classList.remove('open');
+            }
+        }
+
+        // Stock Notification Functions
+        function subscribeToStock(event) {
+            event.preventDefault();
+            const form = event.target;
+            const formData = new FormData(form);
+            const product = document.getElementById('stockProduct').value;
+            
+            if (!subscriptions.find(sub => sub.product === product)) {
+                subscriptions.push({
+                    product: product,
+                    email: formData.get('email')
+                });
+                updateSubscriptionsUI();
+            }
+
+            document.getElementById('stockSuccess').style.display = 'block';
+            setTimeout(() => {
+                document.getElementById('stockSuccess').style.display = 'none';
+                form.reset();
+            }, 3000);
+        }
+
+        function subscribeToProduct(productId) {
+            if (!subscriptions.find(sub => sub.product === productId)) {
+                subscriptions.push({
+                    product: productId,
+                    email: 'usuario@email.com'
+                });
+                updateSubscriptionsUI();
+                showNotification('Suscrito a notificaciones de stock');
+            } else {
+                showNotification('Ya estás suscrito a este producto');
+            }
+        }
+
+        function updateSubscriptionsUI() {
+            const activeSubscriptions = document.getElementById('activeSubscriptions');
+            if (subscriptions.length === 0) {
+                activeSubscriptions.innerHTML = '<p style="color: #6c757d; font-style: italic;">No tienes suscripciones activas</p>';
+            } else {
+                activeSubscriptions.innerHTML = subscriptions.map(sub => `
+                    <div style="padding: 8px 0; border-bottom: 1px solid #e9ecef;">
+                        <strong>${sub.product}</strong> - ${sub.email}
+                    </div>
+                `).join('');
+            }
+        }
+
+        // Review Functions
+        function switchReviewTab(tabElement, type) {
+            document.querySelectorAll('.review-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            tabElement.classList.add('active');
+
+            document.getElementById('web-reviews').style.display = type === 'web' ? 'block' : 'none';
+            document.getElementById('amazon-reviews').style.display = type === 'amazon' ? 'block' : 'none';
+        }
+
+        // Modal Functions
+        function openStockModal() {
+            document.getElementById('stockModal').style.display = 'block';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        // Notification Functions
+        function showNotification(message) {
+            const toast = document.getElementById('notificationToast');
+            toast.textContent = `🔔 ${message}`;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Simulate stock notifications
+        function simulateStockNotification() {
+            const notifications = [
+                "Blazer Minimal - Talla M disponible",
+                "Jersey Cashmere - Talla S en stock",
+                "Camisa Oversized - Últimas unidades"
+            ];
+            
+            const randomNotification = notifications[Math.floor(Math.random() * notifications.length)];
+            showNotification(randomNotification);
+        }
+
+        // Close modals when clicking outside
+        window.onclick = function(event) {
+            const modals = document.querySelectorAll('.modal');
+            modals.forEach(modal => {
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+        }
+
+        // Simulate stock notifications every 20 seconds
+        setInterval(simulateStockNotification, 20000);
+
+        // Map Functions
+        let selectedStoreIndex = -1;
+        const stores = [
+            {
+                name: "Vernácula Verge Flagship",
+                address: "Av. Presidente Masaryk 360, Polanco, CDMX",
+                hours: "Lun-Sáb: 10:00-20:00"
+            },
+            {
+                name: "Concept Store Roma Norte",
+                address: "Av. Álvaro Obregón 185, Roma Norte, CDMX",
+                hours: "Mar-Dom: 11:00-21:00"
+            },
+            {
+                name: "Atelier Condesa",
+                address: "Av. Michoacán 30, Condesa, CDMX",
+                hours: "Lun-Sáb: 10:30-20:30"
+            }
+        ];
+
+        function openMapModal() {
+            document.getElementById('mapModal').style.display = 'block';
+        }
+
+        function selectStoreFromMap(index) {
+            selectedStoreIndex = index;
+            const store = stores[index];
+            const selectedStoreInfo = document.getElementById('selectedStoreInfo');
+            const storeDetails = document.getElementById('storeDetails');
+            
+            // Highlight selected store on map
+            document.querySelectorAll('.store-marker circle').forEach((circle, i) => {
+                circle.setAttribute('fill', i === index ? '#dc3545' : '#052d29');
+            });
+            
+            // Show store details
+            storeDetails.innerHTML = `
+                <div style="margin-bottom: 8px;"><strong>${store.name}</strong></div>
+                <div style="margin-bottom: 8px; color: #6c757d;">${store.address}</div>
+                <div style="color: #052d29; font-style: italic;">${store.hours}</div>
+            `;
+            selectedStoreInfo.style.display = 'block';
+        }
+
+        function confirmStoreSelection() {
+            if (selectedStoreIndex >= 0) {
+                // Select the corresponding pickup location in checkout
+                const pickupLocations = document.querySelectorAll('#pickupSection .pickup-location');
+                pickupLocations.forEach(loc => loc.classList.remove('selected'));
+                pickupLocations[selectedStoreIndex].classList.add('selected');
+                
+                showNotification(`Tienda seleccionada: ${stores[selectedStoreIndex].name}`);
+                closeModal('mapModal');
+            }
+        }
+
+        // Product Modal Functions
+        let currentProduct = null;
+        let selectedSize = null;
+        let selectedColor = 'Negro';
+        let productNotifications = [];
+
+        const productData = {
+            'blazer-minimal': {
+                name: 'Blazer Minimal',
+                description: 'Corte arquitectónico en lana premium',
+                price: 1590,
+                image: 'Blazer.jpeg', // Espacio para imagen
+                badge: 'NUEVO',
+                details: [
+                    { icon: '🧵', text: 'Material: Lana premium 100%' },
+                    { icon: '✂️', text: 'Corte: Arquitectónico minimalista' },
+                    { icon: '🌱', text: 'Sostenible: Producción ética' },
+                    { icon: '🚚', text: 'Envío: Gratuito en pedidos +$1000' }
+                ]
+            },
+            'camisa-oversized': {
+                name: 'Camisa Oversized',
+                description: 'Algodón orgánico de máxima calidad',
+                price: 890,
+                image: 'Over.jpg', // Espacio para imagen
+                badge: null,
+                details: [
+                    { icon: '🧵', text: 'Material: Algodón orgánico 100%' },
+                    { icon: '✂️', text: 'Corte: Oversized contemporáneo' },
+                    { icon: '🌱', text: 'Certificado GOTS' },
+                    { icon: '🚚', text: 'Envío: Gratuito en pedidos +$1000' }
+                ]
+            },
+            'pantalon-wide': {
+                name: 'Pantalón Wide',
+                description: 'Silueta fluida en mezcla de lino',
+                price: 1290,
+                image: 'Wide.jpg', // Espacio para imagen
+                badge: 'AGOTADO',
+                details: [
+                    { icon: '🧵', text: 'Material: Mezcla de lino premium' },
+                    { icon: '✂️', text: 'Corte: Wide leg fluido' },
+                    { icon: '🌱', text: 'Fibras naturales' },
+                    { icon: '🚚', text: 'Envío: Gratuito en pedidos +$1000' }
+                ]
+            },
+            'jersey-cashmere': {
+                name: 'Jersey Cashmere',
+                description: 'Cashmere 100% de Mongolia',
+                price: 1790,
+                image: 'Jersey.jpg', // Espacio para imagen
+                badge: null,
+                details: [
+                    { icon: '🧵', text: 'Material: Cashmere 100% Mongolia' },
+                    { icon: '✂️', text: 'Corte: Clásico atemporal' },
+                    { icon: '🌱', text: 'Origen sostenible' },
+                    { icon: '🚚', text: 'Envío: Gratuito en pedidos +$1000' }
+                ]
+            },
+            'abrigo-lana': {
+                name: 'Abrigo de Lana',
+                description: 'Diseño atemporal en lana merino',
+                price: 2490,
+                image: 'Abrigo.jpg',
+                badge: 'NUEVO',
+                details: [
+                    { icon: '🧵', text: 'Material: Lana merino australiana' },
+                    { icon: '✂️', text: 'Corte: Clásico estructurado' },
+                    { icon: '🌱', text: 'Certificado RWS' },
+                    { icon: '🚚', text: 'Envío: Gratuito en pedidos +$1000' }
+                ]
+            },
+            'camiseta-basica': {
+                name: 'Camiseta Básica',
+                description: 'Esencial en algodón pima',
+                price: 590,
+                image: 'Camiseta.jpg', // Espacio para imagen
+                badge: null,
+                details: [
+                    { icon: '🧵', text: 'Material: Algodón pima peruano' },
+                    { icon: '✂️', text: 'Corte: Regular fit versátil' },
+                    { icon: '🌱', text: 'Algodón orgánico certificado' },
+                    { icon: '🚚', text: 'Envío: Gratuito en pedidos +$1000' }
+                ]
+            },
+            'pantalon-cargo': {
+                name: 'Pantalón Cargo',
+                description: 'Funcionalidad y estilo urbano',
+                price: 1390,
+                image: 'Cargo', // Espacio para imagen
+                badge: null,
+                details: [
+                    { icon: '🧵', text: 'Material: Algodón ripstop' },
+                    { icon: '✂️', text: 'Corte: Utility contemporáneo' },
+                    { icon: '🌱', text: 'Producción local' },
+                    { icon: '🚚', text: 'Envío: Gratuito en pedidos +$1000' }
+                ]
+            },
+            'sudadera-premium': {
+                name: 'Sudadera Premium',
+                description: 'Algodón francés de lujo',
+                price: 1190,
+                image: 'Sudadera.JPG', // Espacio para imagen
+                badge: null,
+                details: [
+                    { icon: '🧵', text: 'Material: French terry premium' },
+                    { icon: '✂️', text: 'Corte: Relaxed fit' },
+                    { icon: '🌱', text: 'Algodón orgánico' },
+                    { icon: '🚚', text: 'Envío: Gratuito en pedidos +$1000' }
+                ]
+            },
+            'shorts-tailored': {
+                name: 'Shorts Tailored',
+                description: 'Corte sastre en lino',
+                price: 890,
+                image: 'Short.jpg', // Espacio para imagen
+                badge: 'AGOTADO',
+                details: [
+                    { icon: '🧵', text: 'Material: Lino europeo' },
+                    { icon: '✂️', text: 'Corte: Sastre moderno' },
+                    { icon: '🌱', text: 'Fibra natural transpirable' },
+                    { icon: '🚚', text: 'Envío: Gratuito en pedidos +$1000' }
+                ]
+            },
+            'chaleco-estructurado': {
+                name: 'Chaleco Estructurado',
+                description: 'Pieza statement versátil',
+                price: 1490,
+                image: 'Chaleco.jpg', // Espacio para imagen
+                badge: 'NUEVO',
+                details: [
+                    { icon: '🧵', text: 'Material: Mezcla de lana' },
+                    { icon: '✂️', text: 'Corte: Estructurado moderno' },
+                    { icon: '🌱', text: 'Diseño atemporal' },
+                    { icon: '🚚', text: 'Envío: Gratuito en pedidos +$1000' }
+                ]
+            },
+            'bufanda-seda': {
+                name: 'Bufanda de Seda',
+                description: 'Seda italiana premium',
+                price: 790,
+                image: 'Bufanda.jpg', // Espacio para imagen
+                badge: null,
+                details: [
+                    { icon: '🧵', text: 'Material: Seda italiana 100%' },
+                    { icon: '✂️', text: 'Diseño: Versátil y elegante' },
+                    { icon: '🌱', text: 'Producción artesanal' },
+                    { icon: '🚚', text: 'Envío: Gratuito en pedidos +$1000' }
+                ]
+            },
+            'gorro-lana': {
+                name: 'Gorro de Lana',
+                description: 'Cachemira suave y cálida',
+                price: 590,
+                image: 'Gorro.jpg', // Espacio para imagen
+                badge: null,
+                details: [
+                    { icon: '🧵', text: 'Material: Cachemira blend' },
+                    { icon: '✂️', text: 'Diseño: Unisex clásico' },
+                    { icon: '🌱', text: 'Tejido sostenible' },
+                    { icon: '🚚', text: 'Envío: Gratuito en pedidos +$1000' }
+                ]
+            }
+        };
+
+        function openProductModal(productId) {
+            console.log('Intentando abrir modal para:', productId);
+            console.log('Productos disponibles:', Object.keys(productData));
+            
+            currentProduct = productId;
+            const product = productData[productId];
+            
+            if (!product) {
+                console.error('Producto no encontrado:', productId);
+                console.log('ProductData completo:', productData);
+                showNotification('Error: Producto no encontrado');
+                return;
+            }
+            
+            console.log('Producto encontrado:', product);
+            
+            // Check if all modal elements exist
+            const modalTitle = document.getElementById('productModalTitle');
+            const modalName = document.getElementById('productModalName');
+            const modalDescription = document.getElementById('productModalDescription');
+            const modalPrice = document.getElementById('productModalPrice');
+            
+            console.log('Modal title element:', modalTitle);
+            console.log('Modal name element:', modalName);
+            console.log('Modal description element:', modalDescription);
+            console.log('Modal price element:', modalPrice);
+            
+            if (!modalTitle || !modalName || !modalDescription || !modalPrice) {
+                console.error('Algunos elementos del modal no se encontraron en el DOM');
+                showNotification('Error: Modal no disponible completamente');
+                return;
+            }
+            
+            // Update modal content safely
+            modalTitle.textContent = product.name;
+            modalName.textContent = product.name;
+            modalDescription.textContent = product.description;
+            modalPrice.textContent = `$${product.price.toLocaleString()} MXN`;
+            // Update product image
+            const productImageContainer = document.querySelector('#productModal .product-image');
+            if (product.image) {
+                productImageContainer.innerHTML = `<img src="${product.image}" alt="${product.name}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 16px;" onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=\\'display: flex; align-items: center; justify-content: center; font-size: 16px; color: #6c757d; text-align: center;\\'>Imagen de ${product.name}</div>';">`;
+            } else {
+                productImageContainer.innerHTML = `<div style="display: flex; align-items: center; justify-content: center; font-size: 16px; color: #6c757d; text-align: center;">Imagen de ${product.name}</div>`;
+            }
+            
+            // Update badge
+            const badge = document.getElementById('productModalBadge');
+            if (badge) {
+                if (product.badge) {
+                    badge.textContent = product.badge;
+                    badge.style.display = 'block';
+                } else {
+                    badge.style.display = 'none';
+                }
+            }
+            
+            // Update details
+            const detailsList = document.getElementById('productModalDetails');
+            if (detailsList) {
+                detailsList.innerHTML = product.details.map(detail => 
+                    `<li style="margin-bottom: 8px; display: flex; align-items: center;"><span style="margin-right: 8px;">${detail.icon}</span> ${detail.text}</li>`
+                ).join('');
+            }
+            
+            // Update add to cart button
+            const addToCartBtn = document.getElementById('addToCartBtn');
+            if (addToCartBtn) {
+                if (product.badge === 'AGOTADO') {
+                    addToCartBtn.textContent = 'Agotado';
+                    addToCartBtn.disabled = true;
+                    addToCartBtn.style.opacity = '0.5';
+                } else {
+                    addToCartBtn.textContent = 'Añadir al Carrito';
+                    addToCartBtn.disabled = false;
+                    addToCartBtn.style.opacity = '1';
+                }
+            }
+            
+            // Reset selections
+            selectedSize = null;
+            selectedColor = 'Negro';
+            document.querySelectorAll('.size-btn').forEach(btn => btn.classList.remove('selected'));
+            
+            // Reset color options
+            document.querySelectorAll('.color-option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            
+            // Select first color option by default
+            const firstColorOption = document.querySelector('.color-option');
+            if (firstColorOption) {
+                firstColorOption.classList.add('selected');
+            }
+            
+            // Update product notifications
+            updateProductNotifications();
+            
+            // Show modal
+            console.log('Mostrando modal...');
+            const modal = document.getElementById('productModal');
+            console.log('Modal element:', modal);
+            modal.style.display = 'block';
+            console.log('Modal display después de cambio:', modal.style.display);
+        }
+
+        function selectSize(button, size) {
+            document.querySelectorAll('.size-btn').forEach(btn => btn.classList.remove('selected'));
+            button.classList.add('selected');
+            selectedSize = size;
+        }
+
+        function selectColor(element, color) {
+            // Remove selected class from all color options
+            document.querySelectorAll('.color-option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            
+            // Add selected class to clicked element
+            element.classList.add('selected');
+            selectedColor = color;
+        }
+
+        function addToCartFromModal() {
+            if (!selectedSize) {
+                showNotification('Por favor selecciona una talla');
+                return;
+            }
+            
+            const product = productData[currentProduct];
+            if (product.badge === 'AGOTADO') {
+                showNotification('Este producto está agotado');
+                return;
+            }
+            
+            addToCart(currentProduct, `${product.name} (${selectedSize}, ${selectedColor})`, product.price);
+            closeModal('productModal');
+        }
+
+        function switchProductTab(tabElement, tabType) {
+            // Update tab buttons
+            document.querySelectorAll('.product-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            tabElement.classList.add('active');
+            
+            // Update tab content
+            document.querySelectorAll('.product-tab-content').forEach(content => {
+                content.style.display = 'none';
+            });
+            document.getElementById(`product-${tabType}`).style.display = 'block';
+        }
+
+        function toggleProductNotifications() {
+            switchProductTab(document.querySelector('.product-tab:nth-child(2)'), 'notifications');
+        }
+
+        function subscribeToProductStock(event) {
+            event.preventDefault();
+            const formData = new FormData(event.target);
+            const size = document.getElementById('notificationSize').value;
+            const color = document.getElementById('notificationColor').value;
+            const email = formData.get('email');
+            
+            const notification = {
+                product: currentProduct,
+                productName: productData[currentProduct].name,
+                size: size,
+                color: color,
+                email: email
+            };
+            
+            // Check if notification already exists
+            const exists = productNotifications.find(n => 
+                n.product === currentProduct && n.size === size && n.color === color
+            );
+            
+            if (!exists) {
+                productNotifications.push(notification);
+                updateProductNotifications();
+                showNotification('¡Notificación activada para este producto!');
+            } else {
+                showNotification('Ya tienes una notificación activa para esta combinación');
+            }
+            
+            document.getElementById('productStockSuccess').style.display = 'block';
+            setTimeout(() => {
+                document.getElementById('productStockSuccess').style.display = 'none';
+                event.target.reset();
+            }, 3000);
+        }
+
+        function updateProductNotifications() {
+            const container = document.getElementById('productActiveNotifications');
+            const currentProductNotifications = productNotifications.filter(n => n.product === currentProduct);
+            
+            if (currentProductNotifications.length === 0) {
+                container.innerHTML = '<p style="color: #6c757d; font-style: italic;">No tienes notificaciones activas para este producto</p>';
+            } else {
+                container.innerHTML = currentProductNotifications.map(notification => `
+                    <div style="padding: 12px; background: white; border-radius: 8px; margin-bottom: 8px; border-left: 4px solid #052d29;">
+                        <div style="font-weight: 600; margin-bottom: 4px;">${notification.productName}</div>
+                        <div style="font-size: 14px; color: #6c757d;">Talla: ${notification.size.toUpperCase()} | Color: ${notification.color}</div>
+                        <div style="font-size: 12px; color: #6c757d; margin-top: 4px;">${notification.email}</div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // Navigation Functions
+        function enterShop() {
+            document.getElementById('landingPage').style.display = 'none';
+            document.getElementById('shopPage').style.display = 'block';
+            window.scrollTo(0, 0);
+        }
+        
+        function showLanding() {
+            document.getElementById('landingPage').style.display = 'flex';
+            document.getElementById('shopPage').style.display = 'none';
+            window.scrollTo(0, 0);
+        }
+
+        // Initialize
+        updateCartUI();
+        updateSubscriptionsUI();
+        renderProducts();
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'99facf43c2278483',t:'MTc2MzMzNjE3Ny4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
